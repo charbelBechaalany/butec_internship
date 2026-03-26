@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devboard – Posts</title>
+  <link rel="stylesheet" href="../css/posts.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1><a href="posts.html">devboard</a></h1>
+  <nav>
+    <a href="posts.html" class="active">Blog</a>
+    <a href="../../todos/html/todos.html">Todos</a>
+    <a href="../../users/html/users.html">Users</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="toolbar">
+    <h2>Posts</h2>
+    <input type="search" id="blog-search" placeholder="Search..." oninput="filterPosts()" />
+    <button class="btn-primary" onclick="openPostModal()">+ New Post</button>
+  </div>
+
+  <div class="log-bar" id="blog-log">
+    <span class="method-badge GET">GET</span>
+    <span class="log-url">https://jsonplaceholder.typicode.com/posts</span>
+    <span class="log-status">loading...</span>
+  </div>
+
+  <div id="post-detail">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+      <small id="detail-meta" style="color:#aaa; font-family:monospace;"></small>
+      <button class="btn-small" onclick="closeDetail()">Close</button>
+    </div>
+    <h2 id="detail-title"></h2>
+    <p id="detail-body" style="margin-top:8px;"></p>
+  </div>
+
+  <div id="blog-list" class="grid"></div>
+  <div id="blog-pagination" class="pagination"></div>
+
+</main>
+
+<!-- ── POST MODAL ── -->
+<div class="overlay" id="post-modal">
+  <div class="modal">
+    <h3>New Post</h3>
+    <label>Title</label>
+    <input type="text" id="post-title" placeholder="Enter title..." />
+    <label>Body</label>
+    <input type="text" id="post-body" placeholder="Enter content..." />
+    <div class="modal-actions">
+      <button onclick="closePostModal()">Cancel</button>
+      <button class="btn-primary" onclick="createPost()">Create (POST)</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="../js/posts.js"></script>
+</body>
+</html>

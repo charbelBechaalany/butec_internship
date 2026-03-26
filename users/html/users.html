@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devboard – Users</title>
+  <link rel="stylesheet" href="../css/users.css" />
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1><a href="../../posts/html/posts.html">devboard</a></h1>
+  <nav>
+    <a href="../../posts/html/posts.html">Blog</a>
+    <a href="../../todos/html/todos.html">Todos</a>
+    <a href="users.html" class="active">Users</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="toolbar">
+    <h2>Users</h2>
+    <input type="search" id="user-search" placeholder="Search..." oninput="filterUsers()" />
+  </div>
+
+  <div class="log-bar" id="users-log">
+    <span class="method-badge GET">GET</span>
+    <span class="log-url">https://jsonplaceholder.typicode.com/users</span>
+    <span class="log-status">loading...</span>
+  </div>
+
+  <div id="users-grid" class="grid"></div>
+
+</main>
+
+<!-- ── EDIT USER MODAL ── -->
+<div class="overlay" id="user-modal">
+  <div class="modal">
+    <h3>Edit User</h3>
+    <label>Name</label>
+    <input type="text" id="edit-name" />
+    <label>Email</label>
+    <input type="text" id="edit-email" />
+    <label>Phone</label>
+    <input type="text" id="edit-phone" />
+    <div class="modal-actions">
+      <button onclick="closeUserModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveUser()">Save (PUT)</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="../js/users.js"></script>
+</body>
+</html>

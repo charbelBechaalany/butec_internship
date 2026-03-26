@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devboard – Todos</title>
+  <link rel="stylesheet" href="../css/todos.css" />
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1><a href="../../posts/html/posts.html">devboard</a></h1>
+  <nav>
+    <a href="../../posts/html/posts.html">Blog</a>
+    <a href="todos.html" class="active">Todos</a>
+    <a href="../../users/html/users.html">Users</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="toolbar">
+    <h2>Todos</h2>
+  </div>
+
+  <div class="log-bar" id="todos-log">
+    <span class="method-badge GET">GET</span>
+    <span class="log-url">https://jsonplaceholder.typicode.com/todos?_limit=20</span>
+    <span class="log-status">loading...</span>
+  </div>
+
+  <div class="todo-add">
+    <input type="text" id="new-todo" placeholder="New task... (POST /todos)" />
+    <button class="btn-primary" onclick="addTodo()">Add</button>
+  </div>
+
+  <div class="filters">
+    <button class="active" onclick="setFilter('all', this)">All</button>
+    <button onclick="setFilter('pending', this)">Pending</button>
+    <button onclick="setFilter('done', this)">Done</button>
+  </div>
+
+  <div id="todo-list"></div>
+
+</main>
+
+<div id="toast"></div>
+
+<script src="../js/todos.js"></script>
+</body>
+</html>
