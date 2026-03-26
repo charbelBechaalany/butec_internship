@@ -1,4 +1,4 @@
-const BASE = 'https://jsonplaceholder.typicode.com';
+const BASE = 'http://localhost:5013';
 
 /* ── UTILS ── */
 function setLog(id, method, url, status = null) {
@@ -26,7 +26,7 @@ const PER_PAGE = 9;
 
 /* ── LOAD ── */
 async function loadPosts() {
-  const url = `${BASE}/posts`;
+  const url = `${BASE}/api/Posts`;
   setLog('blog-log', 'GET', url);
   try {
     const data = await $.ajax({ url, method: 'GET' });
@@ -81,14 +81,14 @@ function filterPosts() {
   renderPosts();
 }
 
-/* ── GET /posts/:id ── */
+/* ── GET /api/Posts/:id ── */
 async function viewPost(id) {
-  const url = `${BASE}/posts/${id}`;
+  const url = `${BASE}/api/Posts/${id}`;
   setLog('blog-log', 'GET', url);
   const post = await $.ajax({ url, method: 'GET' });
   setLog('blog-log', 'GET', url, 200);
 
-  document.getElementById('detail-meta').textContent  = `GET /posts/${id}`;
+  document.getElementById('detail-meta').textContent  = `GET /api/Posts/${id}`;
   document.getElementById('detail-title').textContent = post.title;
   document.getElementById('detail-body').textContent  = post.body;
   document.getElementById('post-detail').classList.add('show');
@@ -99,7 +99,7 @@ function closeDetail() {
   document.getElementById('post-detail').classList.remove('show');
 }
 
-/* ── POST /posts ── */
+/* ── POST /api/Posts ── */
 function openPostModal()  { document.getElementById('post-modal').classList.add('open'); }
 function closePostModal() { document.getElementById('post-modal').classList.remove('open'); }
 
@@ -108,7 +108,7 @@ async function createPost() {
   const body  = document.getElementById('post-body').value.trim();
   if (!title) return alert('Title is required');
 
-  const url = `${BASE}/posts`;
+  const url = `${BASE}/api/Posts`;
   setLog('blog-log', 'POST', url);
   const data = await $.ajax({
     url,
@@ -116,27 +116,27 @@ async function createPost() {
     contentType: 'application/json',
     data: JSON.stringify({ title, body, userId: 1 })
   });
-  setLog('blog-log', 'POST', url, 200);
+  setLog('blog-log', 'POST', url, 201);
 
-  allPosts.unshift({ ...data, id: Date.now() });
+  allPosts.unshift(data);           // real DB id from backend, no Date.now() hack
   filtered = allPosts;
   page = 1;
   renderPosts();
   closePostModal();
-  showToast('Post created! (fake response)');
+  showToast('Post created!');
 }
 
-/* ── DELETE /posts/:id ── */
+/* ── DELETE /api/Posts/:id ── */
 async function deletePost(id) {
-  const url = `${BASE}/posts/${id}`;
+  const url = `${BASE}/api/Posts/${id}`;
   setLog('blog-log', 'DELETE', url);
   await $.ajax({ url, method: 'DELETE' });
-  setLog('blog-log', 'DELETE', url, 200);
+  setLog('blog-log', 'DELETE', url, 204);
 
   allPosts = allPosts.filter(p => p.id !== id);
   filtered = filtered.filter(p => p.id !== id);
   renderPosts();
-  showToast(`Post #${id} deleted (fake)`);
+  showToast(`Post #${id} deleted`);
 }
 
 /* ── MODAL BACKDROP ── */

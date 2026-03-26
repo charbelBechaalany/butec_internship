@@ -1,4 +1,4 @@
-const BASE = 'https://jsonplaceholder.typicode.com';
+const BASE = `http://localhost:5013`;
 
 /* ── UTILS ── */
 function setLog(id, method, url, status = null) {
@@ -24,21 +24,21 @@ function showToast(msg) {
 let todos = [], todoFilter = 'all';
 
 /* ── LOAD ── */
- function loadTodos() {
-  const url = `${BASE}/todos?_limit=20`;
+function loadTodos() {
+  const url = `${BASE}/api/Todos`;           // removed ?_limit=20
   setLog('todos-log', 'GET', url);
-  const data = $.ajax({ url, method: 'GET' }).then(
+  $.ajax({ url, method: 'GET' }).then(
     function success(data) {
-
       console.log(data);
       setLog('todos-log', 'GET', url, 200);
-      todos = data;
+      todos = data;                           // .NET returns a plain array
       renderTodos();
     },
     function error(e) {
-      console.log(e);
-    });
-
+      setLog('todos-log', 'GET', url, e.status);
+      console.error(e);
+    }
+  );
 }
 
 /* ── RENDER ── */
@@ -69,13 +69,13 @@ function setFilter(f, btn) {
   renderTodos();
 }
 
-/* ── POST /todos ── */
+/* ── POST /api/Todos ── */
 async function addTodo() {
   const input = document.getElementById('new-todo');
   const title = input.value.trim();
   if (!title) return;
 
-  const url = `${BASE}/todos`;
+  const url = `${BASE}/api/Todos`;
   setLog('todos-log', 'POST', url);
   const data = await $.ajax({
     url,
@@ -83,18 +83,18 @@ async function addTodo() {
     contentType: 'application/json',
     data: JSON.stringify({ title, completed: false, userId: 1 })
   });
-  setLog('todos-log', 'POST', url, 200);
+  setLog('todos-log', 'POST', url, 201);
 
-  todos.unshift({ ...data, id: Date.now() });
+  todos.unshift(data);                        // backend returns the created entity with its real DB id
   input.value = '';
   renderTodos();
   showToast('Todo added!');
 }
 
-/* ── PATCH /todos/:id ── */
+/* ── PATCH /api/Todos/:id ── */
 async function toggleTodo(id) {
   const todo = todos.find(t => t.id === id);
-  const url = `${BASE}/todos/${id}`;
+  const url = `${BASE}/api/Todos/${id}`;
   setLog('todos-log', 'PATCH', url);
   await $.ajax({
     url,
@@ -103,16 +103,16 @@ async function toggleTodo(id) {
     data: JSON.stringify({ completed: !todo.completed })
   });
   setLog('todos-log', 'PATCH', url, 200);
-  todo.completed = !todo.completed;
+  todo.completed = !todo.completed;           // optimistic update — backend likely returns 204
   renderTodos();
 }
 
-/* ── DELETE /todos/:id ── */
+/* ── DELETE /api/Todos/:id ── */
 async function deleteTodo(id) {
-  const url = `${BASE}/todos/${id}`;
+  const url = `${BASE}/api/Todos/${id}`;
   setLog('todos-log', 'DELETE', url);
   await $.ajax({ url, method: 'DELETE' });
-  setLog('todos-log', 'DELETE', url, 200);
+  setLog('todos-log', 'DELETE', url, 204);   // .NET default is 204 No Content
   todos = todos.filter(t => t.id !== id);
   renderTodos();
   showToast('Todo deleted!');

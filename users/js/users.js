@@ -1,4 +1,4 @@
-const BASE = 'https://jsonplaceholder.typicode.com';
+const BASE = 'http://localhost:5013';
 
 /* ── UTILS ── */
 function setLog(id, method, url, status = null) {
@@ -25,7 +25,7 @@ let allUsers = [], editingId = null;
 
 /* ── LOAD ── */
 async function loadUsers() {
-  const url = `${BASE}/users`;
+  const url = `${BASE}/api/Users`;
   setLog('users-log', 'GET', url);
   const data = await $.ajax({ url, method: 'GET' });
   setLog('users-log', 'GET', url, 200);
@@ -44,7 +44,7 @@ function renderUsers(list) {
           <div class="user-info">
             ${u.email}<br>
             ${u.phone}<br>
-            ${u.company.name}
+            ${u.companyName ?? '—'}
           </div>
           <div class="user-actions">
             <button class="btn-small" onclick="openEditUser(${u.id})">Edit (PUT)</button>
@@ -61,7 +61,7 @@ function filterUsers() {
   ));
 }
 
-/* ── PUT /users/:id ── */
+/* ── PUT /api/Users/:id ── */
 function openEditUser(id) {
   const u = allUsers.find(u => u.id === id);
   editingId = id;
@@ -77,7 +77,7 @@ function closeUserModal() {
 
 async function saveUser() {
   const u   = allUsers.find(u => u.id === editingId);
-  const url = `${BASE}/users/${editingId}`;
+  const url = `${BASE}/api/Users/${editingId}`;
   setLog('users-log', 'PUT', url);
   const updated = {
     ...u,
@@ -95,18 +95,18 @@ async function saveUser() {
   Object.assign(u, updated);
   closeUserModal();
   renderUsers(allUsers);
-  showToast('User updated! (fake)');
+  showToast('User updated!');
 }
 
-/* ── DELETE /users/:id ── */
+/* ── DELETE /api/Users/:id ── */
 async function deleteUser(id) {
-  const url = `${BASE}/users/${id}`;
+  const url = `${BASE}/api/Users/${id}`;
   setLog('users-log', 'DELETE', url);
   await $.ajax({ url, method: 'DELETE' });
-  setLog('users-log', 'DELETE', url, 200);
+  setLog('users-log', 'DELETE', url, 204);
   allUsers = allUsers.filter(u => u.id !== id);
   renderUsers(allUsers);
-  showToast('User deleted! (fake)');
+  showToast('User deleted!');
 }
 
 /* ── MODAL BACKDROP ── */
