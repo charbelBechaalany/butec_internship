@@ -1,0 +1,313 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background: #f4f4f4;
+    color: #222;
+}
+
+/* ── HEADER ── */
+header {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+    header h1 a {
+        text-decoration: none;
+        color: inherit;
+        font-size: 1.1rem;
+    }
+
+nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: #222;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border-bottom: 2px solid transparent;
+}
+
+    nav a.active {
+        border-bottom-color: #333;
+        font-weight: 600;
+    }
+
+/* ── MAIN ── */
+main {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+/* ── TOOLBAR ── */
+.toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+    .toolbar h2 {
+        flex: 1;
+        font-size: 1.2rem;
+    }
+
+input[type="search"] {
+    padding: 7px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: #888;
+}
+
+/* ── BUTTONS ── */
+button {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background: #fff;
+}
+
+.btn-primary {
+    background: #222;
+    color: #fff;
+    border-color: #222;
+}
+
+.btn-danger {
+    background: #fff;
+    color: #d00;
+    border-color: #d00;
+}
+
+.btn-small {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+}
+
+/* ── REQUEST LOG ── */
+.log-bar {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #555;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.method-badge {
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.72rem;
+}
+
+.GET {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.POST {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.DELETE {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.log-url {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.log-status {
+    margin-left: auto;
+}
+
+.ok {
+    color: green;
+}
+
+.err {
+    color: red;
+}
+
+/* ── CARDS ── */
+.card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 10px;
+}
+
+    .card h3 {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+        text-transform: capitalize;
+    }
+
+    .card p {
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+.card-id {
+    font-size: 0.72rem;
+    color: #aaa;
+    font-family: monospace;
+    margin-bottom: 4px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* ── GRID ── */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+}
+
+/* ── POST DETAIL ── */
+#post-detail {
+    display: none;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+    #post-detail.show {
+        display: block;
+    }
+
+    #post-detail h2 {
+        font-size: 1.1rem;
+        text-transform: capitalize;
+        margin-bottom: 10px;
+    }
+
+    #post-detail p {
+        font-size: 0.9rem;
+        color: #555;
+        line-height: 1.7;
+    }
+
+/* ── PAGINATION ── */
+.pagination {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+    .pagination button {
+        min-width: 34px;
+    }
+
+        .pagination button.active {
+            background: #222;
+            color: #fff;
+            border-color: #222;
+        }
+
+/* ── MODAL ── */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+    .overlay.open {
+        display: flex;
+    }
+
+.modal {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+}
+
+    .modal h3 {
+        margin-bottom: 16px;
+    }
+
+    .modal label {
+        display: block;
+        font-size: 0.8rem;
+        color: #555;
+        margin-bottom: 4px;
+        margin-top: 10px;
+    }
+
+    .modal input {
+        width: 100%;
+        padding: 7px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+/* ── TOAST ── */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #222;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    display: none;
+}
+
+/* ── MISC ── */
+.empty {
+    text-align: center;
+    padding: 48px;
+    color: #aaa;
+    font-size: 0.9rem;
+}

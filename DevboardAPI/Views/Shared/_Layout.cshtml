@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – devboard</title>
+    <link rel="stylesheet" href="@ViewData["CSS"]" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1><a href="@Url.Action("Index", "Home")">devboard</a></h1>
+        <nav>
+            <a href="@Url.Action("Index", "Home")" class="@(ViewData["Page"]?.ToString() == "posts" ? "active" : "")">Blog</a>
+            <a href="@Url.Action("Todos", "Home")" class="@(ViewData["Page"]?.ToString() == "todos" ? "active" : "")">Todos</a>
+            <a href="@Url.Action("Users", "Home")" class="@(ViewData["Page"]?.ToString() == "users" ? "active" : "")">Users</a>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <div id="toast"></div>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Todos";
+    ViewData["Page"] = "todos";
+    ViewData["CSS"] = "/css/todos.css";
+}
+
+<div class="toolbar">
+    <h2>Todos</h2>
+</div>
+
+<div class="log-bar" id="todos-log">
+    <span class="method-badge GET">GET</span>
+    <span class="log-url">loading...</span>
+    <span class="log-status">loading...</span>
+</div>
+
+<div class="todo-add">
+    <input type="text" id="new-todo" placeholder="New task..." />
+    <button class="btn-primary" onclick="addTodo()">Add</button>
+</div>
+
+<div class="filters">
+    <button class="active" onclick="setFilter('all', this)">All</button>
+    <button onclick="setFilter('pending', this)">Pending</button>
+    <button onclick="setFilter('done', this)">Done</button>
+</div>
+
+<div id="todo-list"></div>
+
+@section Scripts {
+    <script src="/js/todos.js"></script>
+}
